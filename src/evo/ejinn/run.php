@@ -3,6 +3,7 @@ use evo\ejinn\eJinnParser;
 use evo\exception as E;
 
 require_once EVO_AUTOLOAD;
+
 if(class_exists('\\evo\\debug\\Debug')){
     \evo\debug\Debug::regesterFunctions();
 }
