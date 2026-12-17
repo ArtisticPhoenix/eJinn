@@ -233,8 +233,6 @@ final class eJinnParser
      */
     protected string $exceptionTemplate;
 
-    protected string $php_version;
-
     /**
      * @param array|null $config
      * @param string|null $buildpath
@@ -676,7 +674,7 @@ TPL;
              '<?php',
              $intro['construct_args'],
              $intro['parent_args'],
-             version_compare($this->php_version, '8.3.0', '>=') ? ' int' : ''
+             version_compare($this->getOption('php_version'), '8.3.0', '>=') ? ' int' : ''
         ],
           $tpl
         );
