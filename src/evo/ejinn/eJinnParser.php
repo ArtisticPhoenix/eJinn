@@ -48,6 +48,7 @@ final class eJinnParser
      * @var array
      */
     protected array $defaultOptions = [
+        'php_version'       => PHP_VERSION,
         'forceUnlock'       => false,
         'forceRecompile'    => false,
         'debug'             => true,
@@ -232,6 +233,8 @@ final class eJinnParser
      */
     protected string $exceptionTemplate;
 
+    protected string $php_version;
+
     /**
      * @param array|null $config
      * @param string|null $buildpath
@@ -268,7 +271,7 @@ class {name} extends {extends}{implements}
      * For easier access to the error code
      * @var int
      */
-    const int ERROR_CODE = {code};
+    const {const_type} ERROR_CODE = {code};
 
     /**
      *
@@ -280,6 +283,7 @@ class {name} extends {extends}{implements}
     }
 }
 TPL;
+
         if ($config) {
             $this->parse($config, $buildpath, $options);
         }
@@ -667,12 +671,13 @@ TPL;
             '{php}',
             '{construct_args}',
             '{parent_args}',
-         ],
-            [
+            '{const_type}',
+        ],[
              '<?php',
              $intro['construct_args'],
              $intro['parent_args'],
-          ],
+             version_compare($this->php_version, '8.3.0', '>=') ? ' int' : ''
+        ],
           $tpl
         );
 

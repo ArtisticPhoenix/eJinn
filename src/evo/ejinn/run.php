@@ -28,6 +28,7 @@ if (is_file($path)) {
     }
 
     $options = [
+        'php_version'       => $_GET['php_version'] ?? PHP_VERSION,
         'forceUnlock'       => $_GET['forceUnlock'] ?? true,
         'forceRecompile'    => $_GET['forceRecompile'] ?? true,
         'debug'             => $_GET['debug'] ?? true,
