@@ -269,7 +269,7 @@ class {name} extends {extends}{implements}
      * For easier access to the error code
      * @var int
      */
-    const {const_type} ERROR_CODE = {code};
+    const{const_type} ERROR_CODE = {code};
 
     /**
      *
