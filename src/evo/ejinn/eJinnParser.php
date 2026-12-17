@@ -186,13 +186,13 @@ final class eJinnParser
      */
     protected array $introspectionCache = [
         'Error' => [
-            'construct_args' => '$message = "{message}", $code = {code}, \Throwable $previous = null',
+            'construct_args' => 'string $message = "{message}", int $code = {code}, \Throwable $previous = null',
             'parent_args' => '$message, $code, $previous'
         ],'ErrorException' => [
-            'construct_args' => '$message = "{message}", $code = {code}, $severity = {severity}, $filename =null, $lineno = null, \Throwable $previous = null',
+            'construct_args' => 'string $message = "{message}", int $code = {code}, $severity = {severity}, $filename =null, $lineno = null, \Throwable $previous = null',
             'parent_args' => '$message, $code, $severity, $filename, $lineno, $previous'
         ],'Exception' => [
-            'construct_args' => '$message = "{message}", $code = {code}, \Throwable $previous = null',
+            'construct_args' => 'string $message = "{message}", int $code = {code}, \Throwable $previous = null',
             'parent_args' => '$message, $code, $previous'
         ]
     ];
@@ -454,16 +454,16 @@ TPL;
         //lowercase config keys -> except children of namespace.
         $eJinn = $this->recursiveArrayChangeKeyCase($config, CASE_LOWER, ['namespaces']);
 
-        if (!isset($config['options'])) {
-            $config['options'] = [];
+        if (!isset($eJinn['options'])) {
+            $eJinn['options'] = [];
         }
 
-        $options = array_merge($config['options'], $options);
+        $options = array_merge($eJinn['options'], $options);
 
         //validate options
         $this->setOptions($options);
 
-        unset($config['options']);
+        unset($eJinn['options'],$config['options']);
 
         //validate the base buildpath, ignore create paths on the base path
         $this->ckBuildPath("Config Path", $buildpath, true);
