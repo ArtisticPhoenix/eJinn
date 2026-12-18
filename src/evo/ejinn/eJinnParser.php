@@ -623,7 +623,7 @@ TPL;
 
         $name = $interface['name'];
 
-        $extends = empty($interface['extends']) ? '' : "extends ".$interface['extends'];
+        $extends = empty($interface['extends']) ? "extends \Throwable" : "extends \Throwable, ".$interface['extends'];
 
         $pathname = $interface['pathname'];
 
